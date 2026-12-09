@@ -2,7 +2,7 @@
 
 Minecraft 1.20.1 / Forge（`javafml`，构建于 47.4.0，依赖范围放宽到 `[47,)`）。
 
-这是原版 **Loot Bag Renewed 4.5.1**（作者 Trhod177s）的修复分支，modId 保持 `lootbagmod` 不变，
+这是原版 **Loot Bag Renewed **（作者 Trhod177s）的修复分支，modId 保持 `lootbagmod` 不变，
 所以旧存档里已有的战利品包和 `config/lootbagmod-common.toml` 都还能继续用。
 
 ## 这个版本修了什么
