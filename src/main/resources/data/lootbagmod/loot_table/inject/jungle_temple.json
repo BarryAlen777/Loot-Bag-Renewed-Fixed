@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:chest",
+  "pools": [{
+    "name": "mainpool",
+    "rolls": 1,
+    "entries": [{
+      "type": "minecraft:item",
+      "name": "lootbagmod:lootbag",
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.237 }]
+    }]
+  }]
+}

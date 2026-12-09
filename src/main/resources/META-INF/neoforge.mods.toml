@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="${fork_url}"
+authors="Trhod177s (original); ${fork_maintainer} (fork maintainer)"
+credits="Original mod by Trhod177s. Fixed branch maintained by ${fork_maintainer}. See the project website for changes and META-INF/LICENSE for the license."
+description='''Adds loot bags that drop from mobs and structure chests. Use a loot bag to receive random items. This is the NeoForge 1.21.1 port of the fixed branch.'''
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
