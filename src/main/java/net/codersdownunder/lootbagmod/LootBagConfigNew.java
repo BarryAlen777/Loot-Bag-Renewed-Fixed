@@ -57,44 +57,62 @@ public class LootBagConfigNew {
 		public static ForgeConfigSpec.IntValue DropChance;
 
 		Common(ForgeConfigSpec.Builder builder) {
-			builder.push("Loot Bag Mod Config");
-			{
-			builder.push(MISC);
-			StackSize = builder.comment("Stack size range for dropped items: every drop is between 1 and this value (still capped by the item's own maximum stack size)").defineInRange("stacksize", 15, 1, 64);
-			Drops = builder.comment("How many items drop when a loot bag is used").defineInRange("dropamount", 10, 1, 1000);
-			ItemsInInventory = builder.comment("Try to place items into inventory before dropping them onto the ground").define("itemsininventory", true);
-			ExcludeAdminItems = builder.comment("Never hand out spawn eggs and creative/admin blocks (command blocks, jigsaw, spawner, debug stick, ...) even if the lists below would allow them").define("excludeadminitems", true);
+			builder.comment("战利品包配置。布尔开关使用 true（开启）或 false（关闭）。").push("Loot Bag Mod Config");
+
+			builder.comment("开包次数、每次抽取的数量和物品发放方式。").push(MISC);
+			StackSize = builder.comment("每次抽到的物品数量在 1 到此值之间随机，且不超过该物品的堆叠上限。可填 1～64。")
+					.defineInRange("stacksize", 15, 1, 64);
+			Drops = builder.comment("每个战利品包抽取物品的次数，可填 1～1000。每次独立抽取，同一种物品可以抽到多次。")
+					.defineInRange("dropamount", 10, 1, 1000);
+			ItemsInInventory = builder.comment("开启时，物品优先放入背包，放不下的部分掉到地上；关闭时，物品全部掉到地上。")
+					.define("itemsininventory", true);
+			ExcludeAdminItems = builder.comment("开启时，无论使用黑名单还是白名单，都不发放刷怪蛋、命令方块、刷怪笼、调试棒等管理用物品。")
+					.define("excludeadminitems", true);
 			builder.pop();
 
-			builder.push(DEBUG);
-			EntityName = builder.comment("Print mobs registry name to chat and log file when killed").define("entityname", false);
-			ItemsDropped = builder.comment("Print list of items dropped to debug.log").define("itemsdropped", false);
-			ItemsDroppedChat = builder.comment("Print list of items dropped to the chat").define("itemsdroppedchat", false);
+			builder.comment("调试和整合包排查选项；日常游玩可以保持关闭。").push(DEBUG);
+			EntityName = builder.comment("生物死亡时，在日志中记录生物 ID 和掉落判定；若由玩家击杀，也会在该玩家的聊天栏显示 ID 和判定数值。")
+					.define("entityname", false);
+			ItemsDropped = builder.comment("在游戏日志中记录每次开包抽到的物品 ID、数量和玩家名。")
+					.define("itemsdropped", false);
+			ItemsDroppedChat = builder.comment("在开包玩家的聊天栏显示每次抽到的物品名称和数量。")
+					.define("itemsdroppedchat", false);
 			builder.pop();
 
-			builder.push(BLACK_WHITE_LISTS);
-			EnableWhitelist = builder.comment("Use the whitelist").define("enablewhitelist", false);
-			BlackList = builder.comment("BlackList, only applied while the whitelist is off (Syntax \"minecraft or modid : item or block name\"; example \"minecraft:air\" or \"lootbagmod:lootbag\")").define("blacklist", BlackListList);
-			WhiteList = builder.comment("WhiteList, used instead of the BlackList when enablewhitelist is true (Syntax \"minecraft or modid : item or block name\"; example minecraft:air or lootbagmod:lootbag)").define("whitelist", WhiteListList);
+			builder.comment("选择用黑名单排除物品，还是用白名单限制可抽到的物品。").push(BLACK_WHITE_LISTS);
+			EnableWhitelist = builder.comment("关闭时，从未被排除的物品中抽取；开启时，只从 whitelist、modlist 和已启用的 contains 匹配到的物品中抽取。")
+					.define("enablewhitelist", false);
+			BlackList = builder.comment("黑名单：仅在白名单模式关闭时生效。填写完整物品 ID（冒号两侧不加空格），例如 \"lootbagmod:lootbag\"。")
+					.define("blacklist", BlackListList);
+			WhiteList = builder.comment("白名单：仅在白名单模式开启时生效，此时忽略 blacklist。填写完整物品 ID，例如 \"minecraft:nether_star\"。")
+					.define("whitelist", WhiteListList);
 			builder.pop();
 
-			builder.push(MOD_LIST);
-			ModName = builder.comment("Mod black/whitelist, matched against the namespace in front of the colon (Syntax \" modid \")").define("modlist", ModNames);
+			builder.comment("按物品所属的模组批量筛选。").push(MOD_LIST);
+			ModName = builder.comment("填写物品 ID 冒号前的部分，例如 \"tconstruct\"，不加冒号。匹配的物品在默认模式下被排除，在白名单模式下被纳入。")
+					.define("modlist", ModNames);
 			builder.pop();
 
-			builder.push(CONTAINS_LIST);
-			ContainsList = builder.comment("Contains List (Synyax \"word\")").define("contains", ContainsListValues);
-			EnableContainsList = builder.comment("Enable Contains List").define("enablecontains", false);
+			builder.comment("按物品 ID 中包含的文字批量筛选。").push(CONTAINS_LIST);
+			ContainsList = builder.comment("填写要匹配的关键词，例如 \"creative\"。匹配的是完整物品 ID，不是游戏里显示的名称；匹配的物品在默认模式下被排除，在白名单模式下被纳入。")
+					.define("contains", ContainsListValues);
+			EnableContainsList = builder.comment("开启后才使用 contains 关键词列表。")
+					.define("enablecontains", false);
 			builder.pop();
 
-			builder.push(MOB_DROPS);
-			MobList = builder.comment("Mob drops list (Syntax \" minecraft or modname : mobregistryname \")").define("mobdropslist", MobListList);
-			DropChance = builder.comment("Loot Bag drop chance from mobs in percent (the higher the number the more common they are); Looting II/III multiplies it").defineInRange("dropchance", 10, 1, 100);
-			AllHostileMobs = builder.comment("Make Loot Bags dropppable from all hostile Mobs").define("allHostileMobs", false);
-			AllNonHostileMobs = builder.comment("Make Loot Bags droppable from all passive and neutral mobs (players, armour stands and other non-mob entities never drop bags)").define("allNonHostileMobs", false);
-			ExcludeVillagersAndGolems = builder.comment("While allNonHostileMobs is on, keep villagers, wandering traders, iron golems and snow golems out of it - they count as mobs, so without this their breeding farms and golem farms would print loot bags. Mobs named in mobdropslist are still allowed.").define("excludevillagersandgolems", true);
+			builder.comment("哪些生物会掉落战利品包，以及掉落的概率。").push(MOB_DROPS);
+			MobList = builder.comment("无论下方两个按类别放开的开关是否开启，名单里的生物都可以掉包。填写完整生物 ID，例如 \"minecraft:zombie\"。")
+					.define("mobdropslist", MobListList);
+			DropChance = builder.comment("符合条件的生物掉落战利品包的基础概率，单位为百分比，可填 1～100。掠夺 II、III 分别乘以 2、3，最高为 100%。")
+					.defineInRange("dropchance", 10, 1, 100);
+			AllHostileMobs = builder.comment("开启后，游戏中归为怪物类别的生物都可掉包，无需逐个填入 mobdropslist。")
+					.define("allHostileMobs", false);
+			AllNonHostileMobs = builder.comment("开启后，未归为怪物类别的生物也可掉包（例如动物）；玩家和盔甲架始终不会掉包。")
+					.define("allNonHostileMobs", false);
+			ExcludeVillagersAndGolems = builder.comment("开启后，allNonHostileMobs 不会自动放开村民、流浪商人和傀儡（包括铁傀儡和雪傀儡）；在 mobdropslist 里明确列出的生物仍可掉包。")
+					.define("excludevillagersandgolems", true);
 			builder.pop();
-			}
+
 			builder.pop();
 
 		}
