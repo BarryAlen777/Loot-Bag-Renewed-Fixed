@@ -29,7 +29,7 @@ Minecraft 1.20.1 / Forge（`javafml`，构建于 47.4.0，依赖范围放宽到 
 
 本仓库是原版的**修改版**（LGPL-3.0 第 4 条要求注明改动）：相对原版 4.5.1 的全部改动就是上表，
 jar 内 `META-INF/README.md` 带着同一张表，不依赖 git 提交记录做说明；
-修改由本分支维护者 **BarryAlen777**（<https://github.com/BarryAlen777/Loot-Bag---Renewed-Fixed>）完成，
+修改由本分支维护者 **BarryAlen777**（<https://github.com/BarryAlen777/Loot-Bag-Renewed-Fixed>）完成，
 原始版权与作者署名（Trhod177s）在 `src/main/resources/META-INF/mods.toml` 的 `authors` 中保留。
 
 ## 数值与默认行为（和旧版不一样）
