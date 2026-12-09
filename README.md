@@ -1,13 +1,9 @@
-# Loot Bag - Renewed (Fixed Version) 4.6.0
+# Loot Bag - Renewed-Fixed
 
 Minecraft 1.20.1 / Forge（`javafml`，构建于 47.4.0，依赖范围放宽到 `[47,)`）。
 
 这是原版 **Loot Bag Renewed 4.5.1**（作者 Trhod177s）的修复分支，modId 保持 `lootbagmod` 不变，
 所以旧存档里已有的战利品包和 `config/lootbagmod-common.toml` 都还能继续用。
-
-- **本分支版本：4.6.0**（对应原版 4.5.1）
-- **分支维护者：BarryAlen777**
-- **维护仓库：<https://github.com/BarryAlen777/Loot-Bag---Renewed-Fixed-Version->**
 
 ## 这个版本修了什么
 
@@ -33,7 +29,7 @@ Minecraft 1.20.1 / Forge（`javafml`，构建于 47.4.0，依赖范围放宽到 
 
 本仓库是原版的**修改版**（LGPL-3.0 第 4 条要求注明改动）：相对原版 4.5.1 的全部改动就是上表，
 jar 内 `META-INF/README.md` 带着同一张表，不依赖 git 提交记录做说明；
-修改由本分支维护者 **BarryAlen777**（<https://github.com/BarryAlen777/Loot-Bag---Renewed-Fixed-Version->）完成，
+修改由本分支维护者 **BarryAlen777**（<https://github.com/BarryAlen777/Loot-Bag---Renewed-Fixed>）完成，
 原始版权与作者署名（Trhod177s）在 `src/main/resources/META-INF/mods.toml` 的 `authors` 中保留。
 
 ## 数值与默认行为（和旧版不一样）
@@ -66,11 +62,3 @@ jar 内 `META-INF/README.md` 带着同一张表，不依赖 git 提交记录做�
 有问题、想要新配置项，或者发现某个生物不该掉包：到维护仓库提 issue —
 <https://github.com/BarryAlen777/Loot-Bag---Renewed-Fixed-Version->（提的时候把崩溃报告
 `crash-reports/` 里最新的 `crash-*.txt` 或 `logs/latest.log` 一起附上）。
-
-## 版本历史
-
-| 版本 | 内容 |
-|---|---|
-| **4.6.0** | 按复审报告修完全部残留项：村民/铁傀儡/雪傀儡/流浪商人不再被 `allNonHostileMobs` 刷包（新增 `excludevillagersandgolems`，默认开启）；掠夺等级相乘不再 int 溢出；配置池为空时开包会在动作栏给出提示而不是空挥；删掉永远走不到的冗余判断；署名与改动说明不再依赖 git 提交记录；标注分支维护者与仓库地址 |
-| 4.5.1 | 修掉生存模式不消耗包、事件监听重复注册、客户端重复开包、空背包撒地上、余量丢失、吞异常吃包、配置热重载、默认黑名单写错 ID 等问题 |
-| 原版 4.5.1 | Trhod177s 的 Loot Bag |
